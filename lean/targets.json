@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "9bdcbe9986448956bd6b0c9c788be0663f4a067fdb19afe2a47964ddfc1d8513",
       "source": {
-        "revision": "36f66954db58dd90f46cc7dffba017a5faeb2c70",
+        "revision": "9e52c535bbce366a5012da7154f777c80b128b33",
         "path": "README.md",
-        "sha256": "9a280aa122dfd007edd32247da69ee4dfb3c620b1d0362bce5ef0f99175ecd45",
+        "sha256": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba",
         "authors": [
           "Paul Erdős",
           "Karl Prachar"
