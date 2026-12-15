@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9bdcbe9986448956bd6b0c9c788be0663f4a067fdb19afe2a47964ddfc1d8513",
-      "source": {
-        "revision": "9e52c535bbce366a5012da7154f777c80b128b33",
-        "path": "README.md",
-        "sha256": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba",
-        "authors": [
-          "Paul Erdős",
-          "Karl Prachar"
-        ],
-        "locator": "ErPr61, p. 256, question on the lower density of strict increases. Er65b, p. 204, sentence following the assertion about strict decreases.",
-        "prior_credit": "OpenAI proved the exact positive lower density claim in Corollary 1.2 of the September 25, 2026 preprint. The associated fixed Lean source proves it as positive_lower_density_prime_ratio_increases."
-      },
       "reading": {
         "en": {
           "statement": "Let $A=\\{n\\ge 1:u_n<u_{n+1}\\}$. Does $A$ have positive lower asymptotic density? Equivalently, do there exist a real constant $c>0$ and a positive integer $N_0$ such that every integer $N\\ge N_0$ satisfies\n\n$$\\#\\bigl(A\\cap\\{1,\\ldots,N\\}\\bigr)\\ge cN\\,?$$",
@@ -36,7 +23,44 @@
           "title": "Erdős–Prachar 关于素数与序号之比上升的正下密度问题",
           "value": "逐段计数刻画从首个素数起的每个充分长初段都有统一的正比例，可直接把公开论文的解答与冻结目标逐项对照。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Lean 的 n=0 对应原文 k=1，n=N−1 对应 k=N，最后一次比较可以用到 p_{N+1}。严格小于号排除相等。",
+        "correspondence": {
+          "conclusion": "存在一个固定的正实数 c，使每个充分大的 N 都有至少 cN 个严格上升指标。",
+          "correspondence": "映射 n↦n+1 把 Lean 的 0≤n<N 双射到原文的 1≤k≤N，并把比较对应到 k 与 k+1 处的同一对比值。",
+          "definitions": "原文的一基序列 pₖ/k 由 Lean 的 Nat.nth Nat.Prime n 和实数分母 n+1 表示，其中 k=n+1。",
+          "hypotheses": "素数按递增顺序编号，比值在实数中比较。计数下界适用于某个正整数门槛之后的所有截断长度。",
+          "reviewer": "site-review-Zn2oZB-BKwkk6SiBCEd2Xy-ZwRUGhpgB-88wpM7aAIQ",
+          "scope": "本题固定 ErPr61 尚未解答的严格上升下密度问题。严格下降的下密度和两种严格三项的无穷性是原文中的其他结论或提问。",
+          "source_statement": "ErPr61 印刷第 256 页问比值严格上升的指标集是否具有正下密度。Er65b 印刷第 204 页用「密度」重述这项提问。"
+        },
+        "dependencies": "目标只调用 Mathlib 的 Nat.nth、Nat.Prime、实数算术和 Set.ncard。外部解答的定位为 OpenAI 推论 1.2 及固定提交中的 RatioCorollary.lean 第 20–28 行。",
+        "domains": "序号、初段长度和门槛是自然数，线性下界的系数和两个比值是实数。有限集合的基数转为实数后用于不等式。",
+        "evidence": {
+          "audit_sha256": "a1e441a0d4f480b1b08173d0cd70b0f8df64f2aa0f6ecb3bb671ff3d627a3c8a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6be983594e0ad76b62329cb96693190b29922ef51073f2c379617d302166f22c"
+        },
+        "nonvacuity": "c 严格为正，任取 N≥N₀ 后即有正的计数下界。N₀≥1 保证除以 N 合法，且这样的 N 任意大。",
+        "preparer": "site-publication-9e52c535bbce366a5012da7154f777c80b128b33",
+        "reviewer": "site-review-Zn2oZB-BKwkk6SiBCEd2Xy-ZwRUGhpgB-88wpM7aAIQ",
+        "source_sha256": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba",
+        "target_digest": "9bdcbe9986448956bd6b0c9c788be0663f4a067fdb19afe2a47964ddfc1d8513"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Karl Prachar"
+        ],
+        "locator": "ErPr61, p. 256, question on the lower density of strict increases. Er65b, p. 204, sentence following the assertion about strict decreases.",
+        "path": "README.md",
+        "prior_credit": "OpenAI proved the exact positive lower density claim in Corollary 1.2 of the September 25, 2026 preprint. The associated fixed Lean source proves it as positive_lower_density_prime_ratio_increases.",
+        "revision": "9e52c535bbce366a5012da7154f777c80b128b33",
+        "sha256": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba"
+      },
+      "state": "ready",
+      "target_digest": "9bdcbe9986448956bd6b0c9c788be0663f4a067fdb19afe2a47964ddfc1d8513"
     }
   }
 }
