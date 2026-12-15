@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-055422-300E-ErdosPracharPrimeRatioIncreasesPositiveLowerDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9bdcbe9986448956bd6b0c9c788be0663f4a067fdb19afe2a47964ddfc1d8513",
+      "source": {
+        "revision": "36f66954db58dd90f46cc7dffba017a5faeb2c70",
+        "path": "README.md",
+        "sha256": "9a280aa122dfd007edd32247da69ee4dfb3c620b1d0362bce5ef0f99175ecd45",
+        "authors": [
+          "Paul Erdős",
+          "Karl Prachar"
+        ],
+        "locator": "ErPr61, p. 256, question on the lower density of strict increases. Er65b, p. 204, sentence following the assertion about strict decreases.",
+        "prior_credit": "OpenAI proved the exact positive lower density claim in Corollary 1.2 of the September 25, 2026 preprint. The associated fixed Lean source proves it as positive_lower_density_prime_ratio_increases."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A=\\{n\\ge 1:u_n<u_{n+1}\\}$. Does $A$ have positive lower asymptotic density? Equivalently, do there exist a real constant $c>0$ and a positive integer $N_0$ such that every integer $N\\ge N_0$ satisfies\n\n$$\\#\\bigl(A\\cap\\{1,\\ldots,N\\}\\bigr)\\ge cN\\,?$$",
+          "title": "The Erdős–Prachar question on positive lower density of increases in the prime-to-index ratio",
+          "value": "The explicit count captures a uniform positive proportion in every sufficiently long initial segment of the prime sequence and makes the published answer directly comparable to the formal target."
+        },
+        "zh": {
+          "statement": "设 $A=\\{n\\ge 1:u_n<u_{n+1}\\}$。集合 $A$ 的渐近下密度是否为正？等价地，是否存在实数 $c>0$ 和正整数 $N_0$，使每个整数 $N\\ge N_0$ 都满足\n\n$$\\#\\bigl(A\\cap\\{1,\\ldots,N\\}\\bigr)\\ge cN\\,?$$",
+          "title": "Erdős–Prachar 关于素数与序号之比上升的正下密度问题",
+          "value": "逐段计数刻画从首个素数起的每个充分长初段都有统一的正比例，可直接把公开论文的解答与冻结目标逐项对照。"
+        }
+      }
+    }
+  }
 }
