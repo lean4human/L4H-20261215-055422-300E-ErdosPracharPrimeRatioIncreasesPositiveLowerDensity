@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 给出的比值是 2/1，n=1 给出 3/2。把零基索引换成原文索引时，分子和分母使用同一个移位。",
+      "clause": "prime-index-ratio",
+      "conclusion": "在每个对应序号上，Lean 的 u n 与原文的 pₖ/k 是同一个实值比值，后继项也保持对应。",
+      "definitions": "Nat.nth Nat.Prime n 枚举升序素数列，从 n=0 的 2 起。实数分母 (n : ℝ)+1 就是原文的 k。",
+      "dependencies": "对应依赖 Mathlib 的 Nat.nth 对 Nat.Prime 的零基枚举及自然数到实数的强制转换。固定版 Formal Conjectures 的 u 定义也明确记载该编号约定。",
+      "hypotheses": "原文以正整数为序号。Lean 用类型 ℕ 和分母加一内建这个条件，于是分母对全域都严格为正。",
+      "nonvacuity": "素数无穷保证原文比值的整个序列都有对应。起始分母为一，零索引仍给出首个素数的实际比值。",
+      "quantifiers": "原文的每个正整数序号 k 唯一对应 Lean 的自然数 n=k−1，反过来由 k=n+1 得到原文序号。",
+      "scope_and_credit": "比值定义来自 Erdős 与 Prachar 的原问。冻结目标把这一基定义转换为 Lean 的零基表示，Formal Conjectures 用作对照。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同值和严格下降都不满足此谓词。k=N 属于可计数的起始位置，所比较的后继项为 k=N+1。",
+      "clause": "strict-increase",
+      "conclusion": "比值较大者须出现在后继序号，平移后的 Lean 条件在且仅在原文中 k 属于 A 时成立。",
+      "definitions": "A 的成员资格是严格比较 uₖ<uₖ₊₁。Lean 集合把对应比较 u n < u (n+1) 与 n<N 一起用于计数。",
+      "dependencies": "依赖零基与一基的对应和实数上的严格次序。检验成员资格时只用这两个相邻比值。",
+      "hypotheses": "涉及的两个序号 k、k+1 都是正整数。比较以原文的实值比值为对象，两个相邻序号相差一。",
+      "nonvacuity": "严格上升确实可能发生。例如原文 k=2 时，3/2<5/3，正好对应 Lean 的 n=1。",
+      "quantifiers": "对初段中的每个 Lean 序号 n 各判定一次，唯一对应原文对序号 k=n+1 的比较。",
+      "scope_and_credit": "ErPr61 第 256 页把严格上升留下待证。OpenAI 推论 1.2 的集合与此方向一致，严格三项是另外的提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=N₀ 已受约束。任何非正门槛均可替换成与 1 的最大值，保留原来对充分大 N 的条件。",
+      "clause": "eventual-uniform-bound",
+      "conclusion": "量词次序给出所有充分长初段的统一正下界。这样的下界反过来给出至少为 c 的下极限。",
+      "definitions": "正下密度意味着初段比例的下极限严格为正。取比该下极限小的正常数就得到最终恒成立的下界。",
+      "dependencies": "这一对应使用实数序列下极限对最终下界的刻画，以及 N>0 时除法保持不等式方向。",
+      "hypotheses": "每次应用不等式时，门槛 N₀ 严格为正并满足 N≥N₀。把初段计数除以 N 时分母为正。",
+      "nonvacuity": "门槛以后有无穷多个 N，且 c>0 排除了零下界，因此即使取最小允许的 N 也有实际计数要求。",
+      "quantifiers": "先存在实数 c>0，再存在自然数 N₀>0，然后对每个满足 N≥N₀ 的自然数 N 使用同一个 c。",
+      "scope_and_credit": "ErPr61 的「untere Dichte」确定这里的量词。1965 年的简写与该范围相容，自然密度的存在是另一个条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有 N 个可能的起始指标，端点从 Lean 的 0 和 N−1 映到原文的 1 和 N。空初段由 N₀>0 排除在下界要求外。",
+      "clause": "initial-segment-count",
+      "conclusion": "冻结目标逐个截断地保证集合基数至少为 c 乘以 N，正是冻结原稿陈述的有限计数。",
+      "definitions": "Set.ncard 对由 n<N 限定的有限集合取基数。映射 n↦n+1 将其对应到 A 与整数区间 1 至 N 的交集。",
+      "dependencies": "使用有限集合在双射下的基数不变性和实数转换。OpenAI 的 Density.lean 第 9–28 行使用同一一基计数区间。",
+      "hypotheses": "n 属于自然数且严格小于 N，所以被计数的集合包含于有限初段。实数下界使用基数的实数转换。",
+      "nonvacuity": "对每个允许的 N，右侧基数最多为 N，而左侧严格为正。若初段没有上升，计数为零会使该不等式失败。",
+      "quantifiers": "对每个允许的 N，计数遍历该初段内的所有可能起始指标，且每个满足严格比较的指标计一次。",
+      "scope_and_credit": "OpenAI 推论 1.2 回答整个严格上升问题。固定 Lean 文献通过一基计数定义给出对应解答，本站此处完成文献和冻结目标对读。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6be983594e0ad76b62329cb96693190b29922ef51073f2c379617d302166f22c",
+  "repository": "lean4human/L4H-20261215-055422-300E-ErdosPracharPrimeRatioIncreasesPositiveLowerDensity",
+  "reviewer_operation": "site-review-Zn2oZB-BKwkk6SiBCEd2Xy-ZwRUGhpgB-88wpM7aAIQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErPr61 第 256 页明确使用「untere Dichte」，对严格下降给出论证，并把严格上升留作问题。1965 年第 204 页用「density」重述严格上升。设 a_N 为 1 至 N 内的上升数除以 N。liminf a_N>0 时，任选 0<c<liminf a_N 就有 a_N≥c 最终恒成立。反向由最终恒成立推出 liminf a_N≥c>0。自然密度要求 a_N 收敛，一般不能由正下密度推出。下标平移逐个保全两项比较和初段基数，故冻结闭命题及其否定分别回答原问的是与否。",
+  "source_digest": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba",
+  "target_id": "proposition"
+}

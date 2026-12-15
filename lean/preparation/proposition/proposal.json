@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The indices in the paper start at $1$. For each integer $n\\ge 1$, $p_n$ is the $n$th prime in increasing order, and $u_n=p_n/n$ is a real number.",
+      "id": "prime-index-ratio",
+      "lean_fragment": "let u : ℕ → ℝ := fun n => (Nat.nth Nat.Prime n : ℝ) / ((n : ℝ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A=\\{n\\ge 1:u_n<u_{n+1}\\}$.",
+      "id": "strict-increase",
+      "lean_fragment": "n < N ∧ u n < u (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, do there exist a real constant $c>0$ and a positive integer $N_0$ such that every integer $N\\ge N_0$ satisfies",
+      "id": "eventual-uniform-bound",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\#\\bigl(A\\cap\\{1,\\ldots,N\\}\\bigr)\\ge cN\\,?$$",
+      "id": "initial-segment-count",
+      "lean_fragment": "c * (N : ℝ) ≤ (Set.ncard {n : ℕ | n < N ∧ u n < u (n + 1)} : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e52c535bbce366a5012da7154f777c80b128b33",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses positive lower asymptotic density through a single positive constant and exact finite counts. A one-position shift matches every counted Lean index to its original prime index.",
+      "credit": "Paul Erdős and Karl Prachar posed the lower-density question on page 256 of their joint paper. Paul Erdős restated it on page 204 in 1965. OpenAI gave the affirmative answer in Corollary 1.2 of its September 25, 2026 preprint and in the accompanying Lean source.",
+      "motivation": "The Erdős–Prachar question asks whether increases in the prime-to-index ratio occur with a uniformly positive frequency in all sufficiently long initial segments.",
+      "statement": "Let $A=\\{n\\ge 1:u_n<u_{n+1}\\}$. Does $A$ have positive lower asymptotic density? Equivalently, do there exist a real constant $c>0$ and a positive integer $N_0$ such that every integer $N\\ge N_0$ satisfies\n\n$$\\#\\bigl(A\\cap\\{1,\\ldots,N\\}\\bigr)\\ge cN\\,?$$",
+      "title": "The Erdős–Prachar question on positive lower density of increases in the prime-to-index ratio"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题用同一个正实常数和精确的有限计数表达正下密度。每个被计数的 Lean 指标加一后，得到原文中相应的素数序号。",
+      "credit": "Paul Erdős 与 Karl Prachar 在合著论文第 256 页提出下密度问题，Paul Erdős 于 1965 年在第 204 页重述。OpenAI 在 2026 年 9 月 25 日预印本的推论 1.2 及配套 Lean 源码中给出肯定解答。",
+      "motivation": "Erdős 与 Prachar 问的是，从首个素数起，素数与序号之比严格上升的次数能否在每个充分长的初段中占统一的正比例。",
+      "statement": "设 $A=\\{n\\ge 1:u_n<u_{n+1}\\}$。集合 $A$ 的渐近下密度是否为正？等价地，是否存在实数 $c>0$ 和正整数 $N_0$，使每个整数 $N\\ge N_0$ 都满足\n\n$$\\#\\bigl(A\\cap\\{1,\\ldots,N\\}\\bigr)\\ge cN\\,?$$",
+      "title": "Erdős–Prachar 关于素数与序号之比上升的正下密度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-055422-300E-ErdosPracharPrimeRatioIncreasesPositiveLowerDensity",
+  "review_scope": {
+    "boundary_cases": "Lean 的 n=0 对应原文 k=1，n=N−1 对应 k=N，最后一次比较可以用到 p_{N+1}。严格小于号排除相等。",
+    "correspondence": {
+      "conclusion": "存在一个固定的正实数 c，使每个充分大的 N 都有至少 cN 个严格上升指标。",
+      "correspondence": "映射 n↦n+1 把 Lean 的 0≤n<N 双射到原文的 1≤k≤N，并把比较对应到 k 与 k+1 处的同一对比值。",
+      "definitions": "原文的一基序列 pₖ/k 由 Lean 的 Nat.nth Nat.Prime n 和实数分母 n+1 表示，其中 k=n+1。",
+      "hypotheses": "素数按递增顺序编号，比值在实数中比较。计数下界适用于某个正整数门槛之后的所有截断长度。",
+      "reviewer": "site-review-Zn2oZB-BKwkk6SiBCEd2Xy-ZwRUGhpgB-88wpM7aAIQ",
+      "scope": "本题固定 ErPr61 尚未解答的严格上升下密度问题。严格下降的下密度和两种严格三项的无穷性是原文中的其他结论或提问。",
+      "source_statement": "ErPr61 印刷第 256 页问比值严格上升的指标集是否具有正下密度。Er65b 印刷第 204 页用「密度」重述这项提问。"
+    },
+    "dependencies": "目标只调用 Mathlib 的 Nat.nth、Nat.Prime、实数算术和 Set.ncard。外部解答的定位为 OpenAI 推论 1.2 及固定提交中的 RatioCorollary.lean 第 20–28 行。",
+    "domains": "序号、初段长度和门槛是自然数，线性下界的系数和两个比值是实数。有限集合的基数转为实数后用于不等式。",
+    "nonvacuity": "c 严格为正，任取 N≥N₀ 后即有正的计数下界。N₀≥1 保证除以 N 合法，且这样的 N 任意大。",
+    "preparer": "site-publication-9e52c535bbce366a5012da7154f777c80b128b33",
+    "reviewer": "site-review-Zn2oZB-BKwkk6SiBCEd2Xy-ZwRUGhpgB-88wpM7aAIQ",
+    "source_sha256": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba",
+    "target_digest": "9bdcbe9986448956bd6b0c9c788be0663f4a067fdb19afe2a47964ddfc1d8513"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Karl Prachar"
+    ],
+    "locator": "ErPr61, p. 256, question on the lower density of strict increases. Er65b, p. 204, sentence following the assertion about strict decreases.",
+    "path": "README.md",
+    "prior_credit": "OpenAI proved the exact positive lower density claim in Corollary 1.2 of the September 25, 2026 preprint. The associated fixed Lean source proves it as positive_lower_density_prime_ratio_increases.",
+    "revision": "9e52c535bbce366a5012da7154f777c80b128b33",
+    "sha256": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba"
+  },
+  "source_digest": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba",
+  "sources": {
+    "README.md": {
+      "sha256": "aee76b0a0deaea4bce9a896177468b114193d05e642ba16ac28f23dd3cc566ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let u : ℕ → ℝ := fun n => (Nat.nth Nat.Prime n : ℝ) / ((n : ℝ) + 1)\n  ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →\n    c * (N : ℝ) ≤ (Set.ncard {n : ℕ | n < N ∧ u n < u (n + 1)} : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "9bdcbe9986448956bd6b0c9c788be0663f4a067fdb19afe2a47964ddfc1d8513"
+  },
+  "target_id": "proposition"
+}
